@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $m\\ge 1$ and each $132$-avoiding permutation $b$ of $\\{1,\\ldots,m\\}$",
+      "id": "bottom-domain",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → ∀ b : Equiv.Perm (Fin m),\n    ¬nortonA398542Contains nortonA398542Pattern132 b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern is avoided if no subsequence in increasing position order has that pattern’s relative order of values.",
+      "id": "pattern-containment",
+      "lean_fragment": "∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value cut is fixed between $m$ and $m+1$. Read the values at most $m$ in their original position order to obtain the lower subsequence.",
+      "id": "fixed-cut-lower",
+      "lean_fragment": "(List.ofFn fun i => (w i).val).filter (· < m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the remaining values in position order and subtract $m$ from each to obtain a permutation of $\\{1,\\ldots,k\\}$.",
+      "id": "upper-standardization",
+      "lean_fragment": "(nortonA398542UpperOrder w).toEquiv.trans (nortonA398542UpperValues w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $d(b,k)$ be the number of permutations of $\\{1,\\ldots,m+k\\}$ that avoid $1324$, have lower-value subsequence exactly $b$, and have upper-value subsequence avoiding $213$.",
+      "id": "completion-count",
+      "lean_fragment": "{w : Equiv.Perm (Fin (m + k)) //\n    nortonA398542LowerWord w = List.ofFn (fun i => (b i).val) ∧\n    ¬nortonA398542Contains nortonA398542Pattern1324 w ∧ ¬nortonA398542Contains nortonA398542Pattern213 (nortonA398542UpperPerm w)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exist $p_b,q_b\\in\\mathbb{Q}[X]$, depending only on $b$, such that for every integer $k\\ge 0$,\n\n$$d(b,k)=p_b(k)\\binom{2k}{k}+q_b(k)4^k.$$",
+      "id": "uniform-identity",
+      "lean_fragment": "∃ p q : Polynomial ℚ,\n        p.natDegree ≤ m - 1 ∧ q.natDegree ≤ m - 2 ∧ (m = 1 → q = 0) ∧\n        ∀ k : ℕ, (nortonA398542Count b k : ℚ) =\n          p.eval (k : ℚ) * (Nat.centralBinom k : ℚ) + q.eval (k : ℚ) * (4 : ℚ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomials must satisfy $\\deg p_b\\le m-1$ and, when $m\\ge 2$, $\\deg q_b\\le m-2$. When $m=1$, require $q_b=0$.",
+      "id": "degree-bounds",
+      "lean_fragment": "p.natDegree ≤ m - 1 ∧ q.natDegree ≤ m - 2 ∧ (m = 1 → q = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper subsequence may be empty, so $d(b,0)=1$. Zero polynomials are allowed in the degree bounds. The OEIS entry leaves the coefficient field unspecified. Rational witnesses suffice.",
+      "id": "empty-upper-and-field",
+      "lean_fragment": "∀ k : ℕ, (nortonA398542Count b k : ℚ) =\n          p.eval (k : ℚ) * (Nat.centralBinom k : ℚ) + q.eval (k : ℚ) * (4 : ℚ) ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db69dbf7490ed64260eb103ed6775fed2d2462d5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes literal finite completion counts, with rational polynomial witnesses, two degree bounds and an explicit zero polynomial at bottom length one. A single pair of polynomials works for every nonnegative upper size.",
+      "credit": "Charles Cornell Norton proposed the conjecture in OEIS A398542, revision 18, FORMULA paragraph 3 (30 August 2026). Trureturing proved the complete fixed-bottom result at the pinned A398542Polynomial.result declaration. Bevan, Brignall, Elvey Price and Pantone supply the earlier two-cell enumeration context.",
+      "motivation": "The fixed-bottom counts are the factors in Norton’s aggregate enumeration of L-griddings. The conjecture asks for a uniform description in k of each admissible bottom, refining the aggregate two-cell enumeration.",
+      "statement": "For each $m\\ge 1$ and each $132$-avoiding permutation $b$ of $\\{1,\\ldots,m\\}$, let $d(b,k)$ be the number of permutations of $\\{1,\\ldots,m+k\\}$ that avoid $1324$, have lower-value subsequence exactly $b$, and have upper-value subsequence avoiding $213$. Prove that there exist $p_b,q_b\\in\\mathbb{Q}[X]$, depending only on $b$, such that for every integer $k\\ge 0$,\n\n$$d(b,k)=p_b(k)\\binom{2k}{k}+q_b(k)4^k.$$\n\nThe polynomials must satisfy $\\deg p_b\\le m-1$ and, when $m\\ge 2$, $\\deg q_b\\le m-2$. When $m=1$, require $q_b=0$.",
+      "title": "Norton’s fixed-bottom polynomial conjecture for 1324-avoiding permutations"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题直接以实际扩充排列的有限基数定义计数，要求有理系数多项式、两个次数上界和单元素底格时第二多项式为零，同一对多项式适用于所有非负上格长度。",
+      "credit": "Charles Cornell Norton 在 OEIS A398542 第 18 版（2026 年 8 月 30 日）FORMULA 第三段提出猜想。Trureturing 在固定提交的 A398542Polynomial.result 中给出完整解答。Bevan、Brignall、Elvey Price 和 Pantone 的两格枚举是相关研究背景。",
+      "motivation": "固定底格的扩充计数是 Norton 的 L 形网格划分总计数公式中的因子。原猜想要求为每个允许的底格给出统一适用于所有上格规模的表达式，从而细化两格排列的总计数。",
+      "statement": "对每个 $m\\ge 1$ 和每个避免模式 $132$ 的 $\\{1,\\ldots,m\\}$ 的排列 $b$，记 $d(b,k)$ 为满足下列条件的 $\\{1,\\ldots,m+k\\}$ 的排列数：整个排列避免模式 $1324$，低值子序列恰为 $b$，高值子序列避免模式 $213$。证明存在只依赖于 $b$ 的多项式 $p_b,q_b\\in\\mathbb{Q}[X]$，使得对每个整数 $k\\ge 0$，\n\n$$d(b,k)=p_b(k)\\binom{2k}{k}+q_b(k)4^k.$$\n\n要求 $\\deg p_b\\le m-1$。当 $m\\ge 2$ 时要求 $\\deg q_b\\le m-2$，当 $m=1$ 时要求 $q_b=0$。",
+      "title": "Norton 的固定底格排列扩充计数多项式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153605-5C97-norton-a398542-fixed-bottom-polynomial",
+  "review_scope": {
+    "boundary_cases": "The target includes k=0, the empty upper permutation and d(b,0)=1. At m=1 the original negative degree bound on q forces zero, captured explicitly alongside natDegree. Zero polynomial witnesses are allowed.",
+    "correspondence": {
+      "conclusion": "For each such bottom one pair of rational polynomials satisfies the two degree bounds and the singleton zero condition and gives exactly the stated central-binomial-plus-power-of-four identity for all natural k.",
+      "correspondence": "The one-based source and zero-based Lean alphabets are order preserving under subtraction of one, and the fixed value cut corresponds to filtering by < m. Finite cardinality and the rational evaluation formula preserve the stated count and its identity.",
+      "definitions": "Fin indices subtract one from the original alphabet. Increasing embeddings encode patterns, the low-value filter fixes the bottom, and the ordered upper-position subtype composed with shifted upper values gives the standardized upper permutation. The finite completion subtype counts the actual permutations.",
+      "hypotheses": "Every positive m and every 132-avoiding bottom b are included. The completion subtype imposes full 1324 avoidance and upper 213 avoidance. There are no additional restrictions on the upper length.",
+      "reviewer": "site-review-YJ7968I8pQSggpdZ8rdWqECsPq7nONG5cXNVAae-5Pw",
+      "scope": "The target covers the complete fixed-bottom conjecture of FORMULA paragraph 3. The aggregate three-cell generating function and A398446 maximum-position conjecture are separate research objectives. The decreasing-bottom formula is a stated special case.",
+      "source_statement": "A398542 revision 18 FORMULA paragraph 3, with S(m) and d(b,k) from paragraph 1 and the avoidance and cut convention from COMMENTS paragraph 1. The frozen statement transcribes the entire fixed-bottom conjecture."
+    },
+    "dependencies": "The frozen definitions use Mathlib only. The cited fixed Trureturing theorem A398542Polynomial.result states the complete identity in the proved direction and the supplied solution imports Target and that module. Elaboration and proof checking are assigned to service admission and topic CI.",
+    "domains": "Positive natural bottom lengths, finite permutations, all natural upper lengths, rational polynomials and rational evaluation of natural counts faithfully express the source with its explicitly documented sufficient coefficient field.",
+    "nonvacuity": "The identity bottom permutation exists for every positive length and avoids 132. For every admissible b, the bottom itself gives the unique completion at k=0. At positive k an increasing upper block preceding b gives an admissible completion.",
+    "preparer": "site-publication-db69dbf7490ed64260eb103ed6775fed2d2462d5",
+    "reviewer": "site-review-YJ7968I8pQSggpdZ8rdWqECsPq7nONG5cXNVAae-5Pw",
+    "source_sha256": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed",
+    "target_digest": "9c9d3febf46feadf48c5670eadd7a646aa5aa7fe169fb9ed335555506102cea9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles Cornell Norton"
+    ],
+    "locator": "A398542, revision 18 (30 August 2026), FORMULA, third paragraph beginning “Conjecture: for every m >= 1”. The first FORMULA paragraph and COMMENTS define the count.",
+    "path": "README.md",
+    "prior_credit": "Charles Cornell Norton posed the conjecture in OEIS A398542. The entry reports finite checks and gives a formula for the decreasing bottom. Trureturing proved the full fixed-bottom conjecture with rational witnesses in A398542Polynomial.result. The proof uses the two-cell description of interleaved ascents from Bevan, Brignall, Elvey Price and Pantone.",
+    "revision": "db69dbf7490ed64260eb103ed6775fed2d2462d5",
+    "sha256": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed"
+  },
+  "source_digest": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed",
+  "sources": {
+    "README.md": {
+      "sha256": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Classical containment via increasing positions and the relative order of values. -/\ndef nortonA398542Contains {k n : ℕ} (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- The forbidden patterns with values shifted down by one. -/\nnoncomputable def nortonA398542Pattern132 : Equiv.Perm (Fin 3) :=\n  Equiv.ofBijective (fun i : Fin 3 => ![0, 2, 1] i) (by decide)\n\nnoncomputable def nortonA398542Pattern213 : Equiv.Perm (Fin 3) :=\n  Equiv.ofBijective (fun i : Fin 3 => ![1, 0, 2] i) (by decide)\n\nnoncomputable def nortonA398542Pattern1324 : Equiv.Perm (Fin 4) :=\n  Equiv.ofBijective (fun i : Fin 4 => ![0, 2, 1, 3] i) (by decide)\n\n/-- Values below the cut, in position order. -/\nnoncomputable def nortonA398542LowerWord {m k : ℕ} (w : Equiv.Perm (Fin (m + k))) : List ℕ :=\n  (List.ofFn fun i => (w i).val).filter (· < m)\n\n/-- Subtracting the cut identifies the upper values with Fin k. -/\nnoncomputable def nortonA398542UpperValues {m k : ℕ} (w : Equiv.Perm (Fin (m + k))) :\n    {i : Fin (m + k) // ¬(w i).val < m} ≃ Fin k where\n  toFun i := ⟨(w i).val - m, by have := (w i).isLt; have := i.property; omega⟩\n  invFun j := ⟨w.symm (j.natAdd m), by simp⟩\n  left_inv i := by\n    apply Subtype.ext\n    have hi : m ≤ (w i).val := Nat.le_of_not_gt i.property\n    change w.symm ⟨m + ((w i).val - m), _⟩ = i.val\n    have hv : (⟨m + ((w i).val - m), by omega⟩ : Fin (m + k)) = w i := by\n      apply Fin.ext; dsimp; omega\n    rw [hv, w.symm_apply_apply]\n  right_inv j := by apply Fin.ext; simp\n\n/-- List the upper positions in increasing order. -/\nnoncomputable def nortonA398542UpperOrder {m k : ℕ} (w : Equiv.Perm (Fin (m + k))) :\n    Fin k ≃o {i : Fin (m + k) // ¬(w i).val < m} :=\n  Fintype.orderIsoFinOfCardEq _\n    ((Fintype.card_congr (nortonA398542UpperValues w)).trans (Fintype.card_fin k))\n\n/-- Read and standardize the upper subsequence. -/\nnoncomputable def nortonA398542UpperPerm {m k : ℕ} (w : Equiv.Perm (Fin (m + k))) : Equiv.Perm (Fin k) :=\n  (nortonA398542UpperOrder w).toEquiv.trans (nortonA398542UpperValues w)\n\n/-- Actual permutations with the prescribed lower subsequence and both avoidance conditions. -/\nnoncomputable def NortonA398542Completion {m : ℕ} (b : Equiv.Perm (Fin m)) (k : ℕ) :=\n  {w : Equiv.Perm (Fin (m + k)) //\n    nortonA398542LowerWord w = List.ofFn (fun i => (b i).val) ∧\n    ¬nortonA398542Contains nortonA398542Pattern1324 w ∧ ¬nortonA398542Contains nortonA398542Pattern213 (nortonA398542UpperPerm w)}\n\n/-- The cardinality of the completion type. -/\nnoncomputable def nortonA398542Count {m : ℕ} (b : Equiv.Perm (Fin m)) (k : ℕ) : ℕ :=\n  Nat.card (NortonA398542Completion b k)\n\n/-- OEIS A398542, fixed lower cell, with one pair of witnesses for every upper size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∀ b : Equiv.Perm (Fin m),\n    ¬nortonA398542Contains nortonA398542Pattern132 b →\n      ∃ p q : Polynomial ℚ,\n        p.natDegree ≤ m - 1 ∧ q.natDegree ≤ m - 2 ∧ (m = 1 → q = 0) ∧\n        ∀ k : ℕ, (nortonA398542Count b k : ℚ) =\n          p.eval (k : ℚ) * (Nat.centralBinom k : ℚ) + q.eval (k : ℚ) * (4 : ℚ) ^ k\n",
+    "state": "preparing",
+    "target_digest": "9c9d3febf46feadf48c5670eadd7a646aa5aa7fe169fb9ed335555506102cea9"
+  },
+  "target_id": "proposition"
+}

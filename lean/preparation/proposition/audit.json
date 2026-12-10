@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive-length hypothesis includes m=1, where the unique bottom avoids 132. Length zero lies outside the stated conjecture.",
+      "clause": "bottom-domain",
+      "conclusion": "Each such b receives its own witnesses in the downstream existential statement. The hypotheses apply to the entire declared domain.",
+      "definitions": "Equiv.Perm (Fin m) indexes the permutation of [m] after subtracting one from positions and values. Pattern132 is the bijection [0,2,1].",
+      "dependencies": "The fixed source FORMULA paragraphs 1 and 3 define S(m) and the universal lower-cell requirement. Target uses Fin and order embeddings from Mathlib.",
+      "hypotheses": "The implication requires m at least one and the absence of an increasing-position occurrence of 132 in b.",
+      "nonvacuity": "For every positive m the increasing permutation exists and avoids 132, so the universal premises have actual instances.",
+      "quantifiers": "Both the positive length m and every admissible permutation b are universally quantified before any witness is chosen.",
+      "scope_and_credit": "Norton, OEIS A398542 revision 18, FORMULA paragraph 3, states this scope. Trureturing later proves the statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the pattern length exceeds the available positions, an increasing embedding cannot exist, so the pattern is avoided.",
+      "clause": "pattern-containment",
+      "conclusion": "The same containment relation is used for the bottom, full permutation and upper permutation, matching classical pattern avoidance.",
+      "definitions": "A strict increasing embedding selects the subsequence, and the biconditional on strict comparisons gives the exact relative order of its values.",
+      "dependencies": "Mathlib order embeddings and the finite permutation type implement the source pattern convention. The vectors encode 132, 213 and 1324 after subtracting one.",
+      "hypotheses": "Both inputs are permutations, so their values are distinct. Negating containment gives avoidance for the three specified patterns.",
+      "nonvacuity": "The identity permutation on any length avoids 132 and 213 because it has no decreasing pair of values.",
+      "quantifiers": "For any pattern length and permutation length, containment asks for an existential order embedding and all pairs of pattern positions.",
+      "scope_and_credit": "This is the classical avoidance convention used in A398542 COMMENTS paragraph 1 and the stated fixed-bottom conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 all positions satisfy the lower filter, so the required word equality forces w to be exactly b.",
+      "clause": "fixed-cut-lower",
+      "conclusion": "The lower word is compared in the completion subtype with List.ofFn of b, fixing the entire lower sequence in order.",
+      "definitions": "List.ofFn lists zero-based values in position order, and filtering < m keeps exactly the one-based values at most m.",
+      "dependencies": "Uses List.ofFn, list filtering and the equality condition in NortonA398542Completion. The fixed value cut is the two-cell vertical completion of the OEIS lower-left cell.",
+      "hypotheses": "The candidate is a bijection on Fin (m+k), so the retained values are exactly the m bottom values without duplication.",
+      "nonvacuity": "A valid permutation with the requested lower word exists, for instance the upper increasing block followed by b at positive k.",
+      "quantifiers": "For each completion candidate w at fixed m and k, all positions are read once in their increasing natural order.",
+      "scope_and_credit": "A398542 FORMULA paragraph 1 fixes the lower-left cell b. The Lean zero-based representation preserves the given lower permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 the subtype is empty and Fin 0 is empty, so the order isomorphism and upper permutation still have the intended meaning.",
+      "clause": "upper-standardization",
+      "conclusion": "Composing UpperOrder and UpperValues yields the standardized upper permutation, with both the position sequence and relative value comparisons preserved.",
+      "definitions": "UpperValues is a bijection between positions whose zero-based value is at least m and Fin k via subtraction of m. UpperOrder enumerates the subtype by its induced position order.",
+      "dependencies": "The definitions nortonA398542UpperValues and nortonA398542UpperOrder use the finite cardinality equality and Fintype.orderIsoFinOfCardEq.",
+      "hypotheses": "The inverse uses the permutation inverse on the value m+j, which lies in the upper slice. Bijection of w ensures exactly k upper positions.",
+      "nonvacuity": "For any k a permutation has precisely k values on the upper side of the cut, and the bijection constructs their standardization.",
+      "quantifiers": "For a fixed w, the upper permutation enumerates all k upper positions once in ascending order, with an output value for each position.",
+      "scope_and_credit": "OEIS COMMENTS paragraph 1 supplies upper-cell avoidance and FORMULA paragraph 1 supplies the upper completion. The frozen definition realizes these cells.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty upper cell is admitted. For k=0 there is exactly the bottom b and no upper occurrence of 213.",
+      "clause": "completion-count",
+      "conclusion": "Nat.card of the declared completion subtype gives d(b,k). The set is finite because the ambient permutation type is finite, so the cardinality is the intended ordinary count.",
+      "definitions": "The subtype stores each actual permutation once, with the fixed lower word and whole-permutation as well as standardized-upper avoidance predicates.",
+      "dependencies": "The local lower-word, upper-permutation and containment definitions determine the subtype, and nortonA398542Count is Nat.card of that subtype.",
+      "hypotheses": "The fixed bottom already avoids 132. Completion membership additionally enforces whole avoidance of 1324 and upper avoidance of 213.",
+      "nonvacuity": "Take the increasing upper block before b. Each block avoids 1324 and a mixed 1324 cannot start in the upper block and end in the lower block because its first value is smaller than its last.",
+      "quantifiers": "For each b and each natural k, the count ranges over all permutations of size m+k satisfying the three conjunctive conditions.",
+      "scope_and_credit": "COMMENTS paragraph 1 and FORMULA paragraph 1 of A398542 determine this fixed-cut count. The full L-gridding count a(n) has additional choices of cells.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the binomial coefficient and 4^0 both equal one, so the formula also fixes p(0)+q(0)=d(b,0)=1.",
+      "clause": "uniform-identity",
+      "conclusion": "The identity is asserted exactly in the positive proof direction for every natural k, including all upper sizes outside the reported finite checks.",
+      "definitions": "Polynomial ℚ gives rational coefficients. Evaluation uses the rational cast of k, Nat.centralBinom k denotes choose (2k) k, and 4 is raised to k over the rationals.",
+      "dependencies": "Depends on actual completion cardinality and Mathlib rational polynomial evaluation and central binomial coefficient. A398542Polynomial.result states the same uniform equality.",
+      "hypotheses": "The only restrictions are positive bottom length and avoidance of 132 by b, alongside the degree restrictions on the witnesses.",
+      "nonvacuity": "The completion count is defined for every pair b,k on the given domain, and the uniform identity imposes the same pair of witnesses on infinitely many k.",
+      "quantifiers": "The existential pair of polynomials is inside the universal bottom quantifier and outside the universal natural k, so one pair works for the entire sequence.",
+      "scope_and_credit": "FORMULA paragraph 3 is Norton’s conjecture. Rational witnesses strengthen the unspecified coefficient field and prove the original identity in its usual polynomial interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit q=0 condition gives the ordinary interpretation of the original m−2=-1 bound at m=1. It excludes nonzero constant q.",
+      "clause": "degree-bounds",
+      "conclusion": "For a singleton bottom p is constant or zero and q must vanish. For larger bottoms the two degree bounds hold, including the allowed zero polynomials.",
+      "definitions": "natDegree is ordinary degree for nonzero polynomials and zero for the zero polynomial. Natural subtraction truncates at zero.",
+      "dependencies": "Uses Mathlib Polynomial.natDegree and natural subtraction. The fixed upstream theorem includes the same explicit singleton condition.",
+      "hypotheses": "Under m≥2 the natural subtractions m−1 and m−2 coincide with the ordinary bounds. Under m=1, the implication explicitly imposes zero q.",
+      "nonvacuity": "The bounds admit polynomial witnesses as a type of data, and the singleton case admits p=1 and q=0 because the unique bottom gives the central binomial count in the stated decreasing-bottom formula.",
+      "quantifiers": "Both bounds and the singleton implication constrain the same existentially chosen p and q before k is universally quantified.",
+      "scope_and_credit": "Norton FORMULA paragraph 3 states both bounds. The frozen source and target preserve the negative degree boundary with an explicit zero polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest allowed m=1 and k=0, there is exactly one completion and the zero polynomial q satisfies the bound and singleton condition.",
+      "clause": "empty-upper-and-field",
+      "conclusion": "Consequently d(b,0)=1 through the completion definition, while the asserted identity evaluates the same p and q at zero. The field choice supplies valid rational witnesses.",
+      "definitions": "At size m the lower word is the complete permutation, and the standardized upper permutation is on Fin 0. The witnesses are rational polynomials.",
+      "dependencies": "Depends on the exact lower-word equality, finite cardinality, avoidance definitions and the inclusion of zero in ℕ. No extra hypothesis on k appears in the Lean target.",
+      "hypotheses": "An admissible b avoids 132 and hence avoids 1324 since any 1324 occurrence contains 132 in its first three positions.",
+      "nonvacuity": "For every admissible b the bottom itself is a completion at k=0, so the starting count is genuinely one.",
+      "quantifiers": "All natural k includes zero for every admissible b. The polynomial coefficient field is fixed in the enclosing existential quantifier.",
+      "scope_and_credit": "The fixed cut and empty cells follow from the original COMMENTS and the FORMULA definition. The coefficient-field choice is explicitly documented in the frozen assumptions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "961669e86380b2dcd5937b48a5f2f172cf4f4a93fa9176fb5a7b0bb7e8ddd4b7",
+  "repository": "lean4human/L4H-20261210-153605-5C97-norton-a398542-fixed-bottom-polynomial",
+  "reviewer_operation": "site-review-YJ7968I8pQSggpdZ8rdWqECsPq7nONG5cXNVAae-5Pw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source HTML COMMENTS paragraph 1 and FORMULA paragraphs 1 and 3 specify the fixed value cut, both cell patterns, whole 1324 avoidance, the admissible bottom domain, uniformity of the polynomial pair, the identity and both degree bounds. Each obligation is anchored in the frozen README and the corresponding Target.lean definitions or statement. The fixed source permits the empty upper cell and the special m=1 case is preserved through q=0. The original entry reports a finite checked range and a decreasing-bottom formula, while the unbounded conjecture is the registered proposition. Both languages and the stored references correspond to these same obligations.",
+  "source_digest": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed",
+  "target_id": "proposition"
+}
