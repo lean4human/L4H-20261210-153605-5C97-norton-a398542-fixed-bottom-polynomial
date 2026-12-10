@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153605-5C97-norton-a398542-fixed-bottom-polynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $m\\ge 1$ and each $132$-avoiding permutation $b$ of $\\{1,\\ldots,m\\}$, let $d(b,k)$ be the number of permutations of $\\{1,\\ldots,m+k\\}$ that avoid $1324$, have lower-value subsequence exactly $b$, and have upper-value subsequence avoiding $213$. Prove that there exist $p_b,q_b\\in\\mathbb{Q}[X]$, depending only on $b$, such that for every integer $k\\ge 0$,\n\n$$d(b,k)=p_b(k)\\binom{2k}{k}+q_b(k)4^k.$$\n\nThe polynomials must satisfy $\\deg p_b\\le m-1$ and, when $m\\ge 2$, $\\deg q_b\\le m-2$. When $m=1$, require $q_b=0$.",
+          "title": "Norton’s fixed-bottom polynomial conjecture for 1324-avoiding permutations",
+          "value": "The formula determines the structure of the entire sequence of completion counts above each prescribed bottom. The degree bounds control the two contributions, which are multiples of the central binomial coefficient and $4^k$."
+        },
+        "zh": {
+          "statement": "对每个 $m\\ge 1$ 和每个避免模式 $132$ 的 $\\{1,\\ldots,m\\}$ 的排列 $b$，记 $d(b,k)$ 为满足下列条件的 $\\{1,\\ldots,m+k\\}$ 的排列数：整个排列避免模式 $1324$，低值子序列恰为 $b$，高值子序列避免模式 $213$。证明存在只依赖于 $b$ 的多项式 $p_b,q_b\\in\\mathbb{Q}[X]$，使得对每个整数 $k\\ge 0$，\n\n$$d(b,k)=p_b(k)\\binom{2k}{k}+q_b(k)4^k.$$\n\n要求 $\\deg p_b\\le m-1$。当 $m\\ge 2$ 时要求 $\\deg q_b\\le m-2$，当 $m=1$ 时要求 $q_b=0$。",
+          "title": "Norton 的固定底格排列扩充计数多项式猜想",
+          "value": "该公式刻画每个指定底格的整列上格扩充计数。次数上界约束了中央二项式系数项和 $4^k$ 项各自的多项式因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles Cornell Norton"
+        ],
+        "locator": "A398542, revision 18 (30 August 2026), FORMULA, third paragraph beginning “Conjecture: for every m >= 1”. The first FORMULA paragraph and COMMENTS define the count.",
+        "path": "README.md",
+        "prior_credit": "Charles Cornell Norton posed the conjecture in OEIS A398542. The entry reports finite checks and gives a formula for the decreasing bottom. Trureturing proved the full fixed-bottom conjecture with rational witnesses in A398542Polynomial.result. The proof uses the two-cell description of interleaved ascents from Bevan, Brignall, Elvey Price and Pantone.",
+        "revision": "db69dbf7490ed64260eb103ed6775fed2d2462d5",
+        "sha256": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed"
+      },
+      "state": "preparing",
+      "target_digest": "9c9d3febf46feadf48c5670eadd7a646aa5aa7fe169fb9ed335555506102cea9"
+    }
+  }
 }
