@@ -24,6 +24,30 @@
           "value": "该公式刻画每个指定底格的整列上格扩充计数。次数上界约束了中央二项式系数项和 $4^k$ 项各自的多项式因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k=0, the empty upper permutation and d(b,0)=1. At m=1 the original negative degree bound on q forces zero, captured explicitly alongside natDegree. Zero polynomial witnesses are allowed.",
+        "correspondence": {
+          "conclusion": "For each such bottom one pair of rational polynomials satisfies the two degree bounds and the singleton zero condition and gives exactly the stated central-binomial-plus-power-of-four identity for all natural k.",
+          "correspondence": "The one-based source and zero-based Lean alphabets are order preserving under subtraction of one, and the fixed value cut corresponds to filtering by < m. Finite cardinality and the rational evaluation formula preserve the stated count and its identity.",
+          "definitions": "Fin indices subtract one from the original alphabet. Increasing embeddings encode patterns, the low-value filter fixes the bottom, and the ordered upper-position subtype composed with shifted upper values gives the standardized upper permutation. The finite completion subtype counts the actual permutations.",
+          "hypotheses": "Every positive m and every 132-avoiding bottom b are included. The completion subtype imposes full 1324 avoidance and upper 213 avoidance. There are no additional restrictions on the upper length.",
+          "reviewer": "site-review-YJ7968I8pQSggpdZ8rdWqECsPq7nONG5cXNVAae-5Pw",
+          "scope": "The target covers the complete fixed-bottom conjecture of FORMULA paragraph 3. The aggregate three-cell generating function and A398446 maximum-position conjecture are separate research objectives. The decreasing-bottom formula is a stated special case.",
+          "source_statement": "A398542 revision 18 FORMULA paragraph 3, with S(m) and d(b,k) from paragraph 1 and the avoidance and cut convention from COMMENTS paragraph 1. The frozen statement transcribes the entire fixed-bottom conjecture."
+        },
+        "dependencies": "The frozen definitions use Mathlib only. The cited fixed Trureturing theorem A398542Polynomial.result states the complete identity in the proved direction and the supplied solution imports Target and that module. Elaboration and proof checking are assigned to service admission and topic CI.",
+        "domains": "Positive natural bottom lengths, finite permutations, all natural upper lengths, rational polynomials and rational evaluation of natural counts faithfully express the source with its explicitly documented sufficient coefficient field.",
+        "evidence": {
+          "audit_sha256": "ec1ab3d2e6d0ca9bd769e79ee99495fefedfffc5aaafbb14e384a5a1a13b8b41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "961669e86380b2dcd5937b48a5f2f172cf4f4a93fa9176fb5a7b0bb7e8ddd4b7"
+        },
+        "nonvacuity": "The identity bottom permutation exists for every positive length and avoids 132. For every admissible b, the bottom itself gives the unique completion at k=0. At positive k an increasing upper block preceding b gives an admissible completion.",
+        "preparer": "site-publication-db69dbf7490ed64260eb103ed6775fed2d2462d5",
+        "reviewer": "site-review-YJ7968I8pQSggpdZ8rdWqECsPq7nONG5cXNVAae-5Pw",
+        "source_sha256": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed",
+        "target_digest": "9c9d3febf46feadf48c5670eadd7a646aa5aa7fe169fb9ed335555506102cea9"
+      },
       "source": {
         "authors": [
           "Charles Cornell Norton"
@@ -34,7 +58,7 @@
         "revision": "db69dbf7490ed64260eb103ed6775fed2d2462d5",
         "sha256": "138b0e613440696974f054a0d1066032467bf2b747c12c3a17028c4ab3de35ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c9d3febf46feadf48c5670eadd7a646aa5aa7fe169fb9ed335555506102cea9"
     }
   }
